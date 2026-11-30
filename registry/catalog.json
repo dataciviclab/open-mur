@@ -1,6 +1,6 @@
 {
   "source_id": "mur_ustat",
-  "generated_at": "2026-11-23T16:08:42+00:00",
+  "generated_at": "2026-11-30T17:04:20+00:00",
   "report_version": 1,
   "timing": {},
   "identity": {
@@ -11,21 +11,21 @@
     "observation_mode": "catalog-watch",
     "verdict": "go",
     "note": "CKAN diretto dati-ustat.mur.gov.it (il repo consuma resource_id specifici di questo portale, non dell'aggregato dati.gov.it).",
-    "last_probed": "2026-11-23"
+    "last_probed": "2026-11-30"
   },
   "health": {
     "radar_status": "GREEN",
     "http_code": "200",
     "note": null,
     "ssl_fallback": false,
-    "streak": 9
+    "streak": 10
   },
   "inventory": {
     "total_items": 70,
     "active_items": 70,
     "stale_items": 0,
     "method": null,
-    "captured_at": "2026-11-23T15:54:34+00:00",
+    "captured_at": "2026-11-30T16:50:10+00:00",
     "baseline_value": null,
     "baseline_date": null,
     "freshness_hours": 0.2,
@@ -41,7 +41,7 @@
     }
   },
   "source_check": {
-    "last_run": "2026-11-23T16:08:42Z",
+    "last_run": "2026-11-30T17:04:20Z",
     "total_scored": 17,
     "reachable": 17,
     "csv_count": 17,
@@ -117,7 +117,7 @@
   "datasets_in_use": [
     {
       "slug": "mur_afam_diplomati",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -131,7 +131,7 @@
     },
     {
       "slug": "mur_afam_iscritti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -149,7 +149,7 @@
     },
     {
       "slug": "mur_afam_istituti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -159,7 +159,7 @@
     },
     {
       "slug": "mur_afam_personale",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -173,7 +173,7 @@
     },
     {
       "slug": "mur_anagrafica_atenei",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -183,7 +183,7 @@
     },
     {
       "slug": "mur_contribuzione_universitaria",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -193,7 +193,7 @@
     },
     {
       "slug": "mur_crosswalk_stem",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -203,7 +203,7 @@
     },
     {
       "slug": "mur_esoneri",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -213,7 +213,7 @@
     },
     {
       "slug": "mur_formazione_post_laurea",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -227,7 +227,7 @@
     },
     {
       "slug": "mur_immatricolati",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -237,7 +237,7 @@
     },
     {
       "slug": "mur_interventi",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_dataset",
@@ -247,7 +247,7 @@
     },
     {
       "slug": "mur_iscritti",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -257,7 +257,7 @@
     },
     {
       "slug": "mur_laureati",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -267,7 +267,7 @@
     },
     {
       "slug": "mur_laureati_voto",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -277,7 +277,7 @@
     },
     {
       "slug": "mur_offerta_formativa",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -287,7 +287,7 @@
     },
     {
       "slug": "mur_personale",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -297,7 +297,7 @@
     },
     {
       "slug": "mur_personale_ateneo",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
@@ -307,7 +307,7 @@
     },
     {
       "slug": "mur_tasso_abbandono",
-      "status": "incubating",
+      "status": "unknown",
       "upstream": [
         {
           "kind": "ckan_resource",
