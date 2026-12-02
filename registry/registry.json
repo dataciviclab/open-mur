@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-mur",
   "source_repo": "dataciviclab/open-mur",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "open_mur/"
@@ -116,7 +116,7 @@
         "mur_afam_diplomati__mart_afam_diplomati_area"
       ],
       "last_run": {
-        "at": "2026-11-28T15:12:19.985467+00:00",
+        "at": "2026-12-02T01:14:22.462589+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -228,7 +228,7 @@
         "mur_afam_iscritti__mart_afam_iscritti_area"
       ],
       "last_run": {
-        "at": "2026-11-28T15:14:25.267823+00:00",
+        "at": "2026-12-02T01:16:21.357275+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -368,7 +368,7 @@
         "mur_afam_istituti__mart_afam_istituti"
       ],
       "last_run": {
-        "at": "2026-11-28T15:19:29.073501+00:00",
+        "at": "2026-12-02T01:10:00.244641+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -467,7 +467,7 @@
         "mur_afam_personale__mart_afam_personale"
       ],
       "last_run": {
-        "at": "2026-11-28T15:17:45.725550+00:00",
+        "at": "2026-12-02T01:19:30.720633+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -489,6 +489,9 @@
       "period": {
         "start": 2025,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 112
       },
       "columns": [
         {
@@ -559,11 +562,10 @@
         "mur_anagrafica_atenei__mart_anagrafica_atenei"
       ],
       "last_run": {
-        "at": "2026-11-02T19:27:01.608501+00:00",
+        "at": "2026-12-02T01:11:06.523798+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_anagrafica_atenei/2025/mur_anagrafica_atenei_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_contribuzione_universitaria",
@@ -579,6 +581,16 @@
       "period": {
         "start": 2017,
         "end": 2024
+      },
+      "partitions": {
+        "2017": 1067,
+        "2018": 1067,
+        "2019": 1078,
+        "2020": 1078,
+        "2021": 1078,
+        "2022": 1078,
+        "2023": 1078,
+        "2024": 1100
       },
       "columns": [
         {
@@ -617,11 +629,10 @@
         "mur_contribuzione_universitaria__mart_contribuzione_trend"
       ],
       "last_run": {
-        "at": "2026-11-02T18:14:05.694420+00:00",
+        "at": "2026-12-02T01:25:03.406741+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_contribuzione_universitaria/*/mur_contribuzione_universitaria_*_clean.parquet"
+      }
     },
     {
       "slug": "mur_crosswalk_stem",
@@ -640,6 +651,9 @@
       "period": {
         "start": 2025,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 334
       },
       "columns": [
         {
@@ -697,11 +711,10 @@
         "mur_crosswalk_stem__mart_crosswalk_stem"
       ],
       "last_run": {
-        "at": "2026-11-02T18:15:10.740378+00:00",
+        "at": "2026-12-02T01:26:08.922110+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_crosswalk_stem/2025/mur_crosswalk_stem_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_esoneri",
@@ -719,6 +732,18 @@
       "period": {
         "start": 2015,
         "end": 2024
+      },
+      "partitions": {
+        "2016": 768,
+        "2017": 776,
+        "2018": 1147,
+        "2019": 1154,
+        "2020": 1154,
+        "2021": 1413,
+        "2022": 1413,
+        "2023": 1413,
+        "2024": 1435,
+        "2025": 1435
       },
       "columns": [
         {
@@ -793,11 +818,10 @@
         "mur_esoneri__mart_esoneri_per_causa"
       ],
       "last_run": {
-        "at": "2026-11-02T19:37:53.420783+00:00",
+        "at": "2026-12-02T01:37:15.379027+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_esoneri/*/mur_esoneri_*_clean.parquet"
+      }
     },
     {
       "slug": "mur_formazione_post_laurea",
@@ -816,6 +840,9 @@
       "period": {
         "start": 2001,
         "end": 2024
+      },
+      "partitions": {
+        "2025": 3381
       },
       "columns": [
         {
@@ -869,11 +896,10 @@
         "mur_formazione_post_laurea__mart_post_laurea_area"
       ],
       "last_run": {
-        "at": "2026-11-02T18:16:48.060328+00:00",
+        "at": "2026-12-02T01:38:54.982983+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_formazione_post_laurea/2025/mur_formazione_post_laurea_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_immatricolati",
@@ -888,6 +914,9 @@
       "period": {
         "start": 1998,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 3233
       },
       "columns": [
         {
@@ -921,11 +950,10 @@
         "mur_immatricolati__mart_immatricolati_area"
       ],
       "last_run": {
-        "at": "2026-11-02T18:18:25.037700+00:00",
+        "at": "2026-12-02T01:40:31.906978+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_immatricolati/2025/mur_immatricolati_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_interventi",
@@ -943,6 +971,18 @@
       "period": {
         "start": 2015,
         "end": 2024
+      },
+      "partitions": {
+        "2016": 2464,
+        "2017": 2490,
+        "2018": 2504,
+        "2019": 2530,
+        "2020": 2530,
+        "2021": 2530,
+        "2022": 2530,
+        "2023": 2530,
+        "2024": 2582,
+        "2025": 2982
       },
       "columns": [
         {
@@ -1017,11 +1057,10 @@
         "mur_interventi__mart_interventi_per_tipo"
       ],
       "last_run": {
-        "at": "2026-11-02T19:44:57.688529+00:00",
+        "at": "2026-12-02T01:46:51.719398+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_interventi/*/mur_interventi_*_clean.parquet"
+      }
     },
     {
       "slug": "mur_iscritti",
@@ -1036,6 +1075,9 @@
       "period": {
         "start": 2000,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 4362
       },
       "columns": [
         {
@@ -1086,11 +1128,10 @@
         "mur_iscritti__mart_iscritti_concentrazione"
       ],
       "last_run": {
-        "at": "2026-11-02T18:19:29.675973+00:00",
+        "at": "2026-12-02T01:47:59.606649+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_iscritti/2025/mur_iscritti_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_laureati",
@@ -1106,6 +1147,9 @@
       "period": {
         "start": 2001,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 4283
       },
       "columns": [
         {
@@ -1156,11 +1200,10 @@
         "mur_laureati__mart_laureati_efficienza"
       ],
       "last_run": {
-        "at": "2026-11-02T18:20:34.253294+00:00",
+        "at": "2026-12-02T01:50:10.245932+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_laureati/2025/mur_laureati_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_laureati_voto",
@@ -1177,6 +1220,9 @@
       "period": {
         "start": 2014,
         "end": 2024
+      },
+      "partitions": {
+        "2025": 2840
       },
       "columns": [
         {
@@ -1232,11 +1278,10 @@
         "mur_laureati_voto__mart_voto_per_ateneo"
       ],
       "last_run": {
-        "at": "2026-11-02T18:21:38.832206+00:00",
+        "at": "2026-12-02T01:49:04.487158+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_laureati_voto/2025/mur_laureati_voto_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_offerta_formativa",
@@ -1256,6 +1301,9 @@
       "period": {
         "start": 2025,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 5228
       },
       "columns": [
         {
@@ -1310,11 +1358,10 @@
         "mur_offerta_formativa__mart_offerta_per_area"
       ],
       "last_run": {
-        "at": "2026-11-02T18:27:02.101338+00:00",
+        "at": "2026-12-02T01:12:11.543441+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_offerta_formativa/2025/mur_offerta_formativa_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_personale",
@@ -1332,6 +1379,9 @@
       "period": {
         "start": 1997,
         "end": 2024
+      },
+      "partitions": {
+        "2025": 314
       },
       "columns": [
         {
@@ -1365,11 +1415,10 @@
         "mur_personale__mart_personale_distribuzione"
       ],
       "last_run": {
-        "at": "2026-11-02T18:22:43.035209+00:00",
+        "at": "2026-12-02T01:52:22.441343+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_personale/2025/mur_personale_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_personale_ateneo",
@@ -1388,6 +1437,9 @@
       "period": {
         "start": 2012,
         "end": 2024
+      },
+      "partitions": {
+        "2025": 27030
       },
       "columns": [
         {
@@ -1448,11 +1500,10 @@
         "mur_personale_ateneo__mart_personale_per_grade"
       ],
       "last_run": {
-        "at": "2026-11-02T18:23:47.208155+00:00",
+        "at": "2026-12-02T01:51:15.916545+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_personale_ateneo/2025/mur_personale_ateneo_2025_clean.parquet"
+      }
     },
     {
       "slug": "mur_tasso_abbandono",
@@ -1470,6 +1521,9 @@
       "period": {
         "start": 2011,
         "end": 2025
+      },
+      "partitions": {
+        "2025": 14
       },
       "columns": [
         {
@@ -1507,11 +1561,10 @@
         "mur_tasso_abbandono__mart_tasso_abbandono"
       ],
       "last_run": {
-        "at": "2026-11-02T18:28:06.994516+00:00",
+        "at": "2026-12-02T01:13:17.545802+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/open_mur/mur_tasso_abbandono/2025/mur_tasso_abbandono_2025_clean.parquet"
+      }
     }
   ],
   "marts": [
