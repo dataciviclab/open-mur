@@ -80,11 +80,18 @@ cd dashboard && pip install -r requirements.txt && streamlit run app.py
 
 ## Tre modi per accedere ai dati
 
-### 1. Via MCP (toolkit del Lab)
+### 1. Via MCP del Lab
 
-```bash
-toolkit query mur_iscritti "SELECT ateneo_nome, SUM(totale) AS iscritti FROM clean_input GROUP BY ateneo_nome ORDER BY iscritti DESC LIMIT 10"
+I dataset pubblicati si interrogano con il server MCP `dataciviclab`
+([dcl-mcp](https://github.com/dataciviclab/dcl-mcp)):
+
+```python
+find("<tema>")          # trova dataset e slug
+explore("mur_iscritti")       # colonne, anni, marts, gcs_path
+gcs_query("mur_iscritti", "SELECT count(*) FROM _data")
 ```
+
+`_data` è il parquet clean del dataset; per i mart aggiungi `layer="mart"`.
 
 ### 2. Via DuckDB locale
 
