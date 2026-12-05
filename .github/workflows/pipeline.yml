@@ -26,9 +26,10 @@ jobs:
     uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@main
     with:
       repo-slug: "open_mur"
-      run-command: >-
-        ${{ inputs.datasets == '' && 'make run-all' || format('for d in $(echo "{0}" | tr "," " "); do toolkit run --config "$d"; done', inputs.datasets) }}
+      run-command: "make run-all"
       run-batch-command: "make run-batch"
+      # Dispatch selettivo gestito dal reusable (ADR-002).
+      datasets: ${{ inputs.datasets }}
       detect-paths: "datasets support"
       extra-env: "BLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
     permissions:
