@@ -26,6 +26,7 @@ raw:
       client:
         timeout: 15
         retries: 1
+        force_proxy: true
       args:
         portal_url: "https://dati-ustat.mur.gov.it/api/3/action"
         resource_id: "65aae3a4-320f-463a-ba36-5e637edcf870"
@@ -36,6 +37,7 @@ raw:
       client:
         timeout: 15
         retries: 1
+        force_proxy: true
       args:
         portal_url: "https://dati-ustat.mur.gov.it/api/3/action"
         resource_id: "c5ee81f6-4115-4b08-97aa-2cbeed983f60"
@@ -45,6 +47,7 @@ raw:
       client:
         timeout: 15
         retries: 1
+        force_proxy: true
       args:
         portal_url: "https://dati-ustat.mur.gov.it/api/3/action"
         resource_id: "72c39733-af10-4b7e-8d5c-878499fab765"
