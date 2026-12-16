@@ -6,6 +6,7 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, afam, diplomati, accademie, conservatori]
   category: istruzione
+  description: "Diplomati AFAM per istituto, area e corso, tipo di corso e genere (anno solare, 2010-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
@@ -42,7 +43,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, cod_istituto, nome_istituto, area_istituto, area_corso, tipo_corso, classe, corso, genere, diplomati, regione]
+  required_columns: [anno, cod_istituto, nome_istituto, tipo_istituto, area_istituto, comune_sede, regione, cod_reg_istat, provincia, area_corso, tipo_corso, scuola, classe, corso, genere, diplomati]
   read:
     source: auto
     mode: all
@@ -50,7 +51,8 @@ clean:
     encoding: "utf-8"
     header: true
   validate:
-    not_null: [anno, cod_istituto]
+    primary_key: [anno, cod_istituto, comune_sede, area_corso, tipo_corso, scuola, corso, genere]
+    not_null: [anno, cod_istituto, comune_sede, area_corso, tipo_corso, scuola, corso, genere]
     min_rows: 50000
 
 mart:

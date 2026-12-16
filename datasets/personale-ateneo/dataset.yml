@@ -6,11 +6,12 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, personale, docenti, ricercatori, ateneo, bilancio-genere]
   category: istruzione
+  description: "Personale accademico per ateneo, livello di carriera (grade), genere e classe di eta' (2014-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
-    start_year: 2012
-    end_year: 2024
+    start_year: 2014
+    end_year: 2025
 
 support:
   - name: "mur_anagrafica_atenei"
@@ -41,7 +42,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    primary_key: [anno, cod_ateneo, grade, genere, classe_eta]
+    not_null: [anno, cod_ateneo, grade, genere, classe_eta]
     min_rows: 1000
 
 mart:
@@ -54,10 +56,12 @@ mart:
   validate:
     table_rules:
       mart_personale_per_ateneo:
+        required_columns: [anno, cod_ateneo, nome_ateneo, macro_area, grade, genere, totale, share_ateneo]
         primary_key: [anno, cod_ateneo, grade, genere]
         not_null: [anno, cod_ateneo, grade, genere, totale]
         min_rows: 500
       mart_personale_per_grade:
+        required_columns: [anno, grade, totale, donne, uomini, pct_donne, share_totale]
         primary_key: [anno, grade]
         not_null: [anno, grade, totale]
         min_rows: 40

@@ -6,6 +6,7 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, immatricolati]
   category: istruzione
+  description: "Immatricolati per classe di laurea, classe e sesso (1998-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
@@ -36,7 +37,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    primary_key: [anno, classe_cod, classe_nome, sesso]
+    not_null: [anno, classe_cod, classe_nome, sesso]
     min_rows: 3000
 
 mart:

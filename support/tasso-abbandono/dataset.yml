@@ -28,7 +28,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno_accademico, tasso_m, tasso_f, tasso_totale]
+  required_columns: [anno_accademico, anno_accademico_full, tasso_m, tasso_f, tasso_totale, note]
   read:
     source: auto
     mode: latest
@@ -36,6 +36,7 @@ clean:
     encoding: utf-8
     header: true
   validate:
+    primary_key: [anno_accademico]
     not_null: [anno_accademico]
     min_rows: 10
 
@@ -47,7 +48,7 @@ mart:
   validate:
     table_rules:
       mart_tasso_abbandono:
-        required_columns: [anno_accademico, tasso_m, tasso_f, tasso_totale, gap_genere]
+        required_columns: [anno_accademico, anno_accademico_full, tasso_m, tasso_f, tasso_totale, gap_genere, note]
         primary_key: [anno_accademico]
         not_null: [anno_accademico, tasso_totale]
         min_rows: 10

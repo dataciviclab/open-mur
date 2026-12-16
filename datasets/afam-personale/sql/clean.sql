@@ -44,6 +44,9 @@ anagrafica AS (
     FROM read_parquet('{support.mur_afam_istituti.mart}')
     GROUP BY cod_istituto
 )
+-- La fonte ha più righe per la stessa combinazione di dimensioni (in parte
+-- per la TIPOLOGIA_PERSONALE ATA non esposta nella clean): il clean aggrega
+-- al grano esposto sommando il numero, come fa il mart.
 SELECT
     r.anno_accademico,
     r.cod_istituto,
@@ -57,6 +60,19 @@ SELECT
     r.tipo_personale,
     r.qualifica,
     r.genere,
-    r.numero
+    CAST(SUM(r.numero) AS INTEGER) AS numero
 FROM personale_raw r
 LEFT JOIN anagrafica a ON r.cod_istituto = a.cod_istituto
+GROUP BY
+    r.anno_accademico,
+    r.cod_istituto,
+    r.nome_istituto,
+    r.tipo_istituto,
+    r.area_istituto,
+    r.comune_sede,
+    COALESCE(a.regione, r.regione, 'N/A'),
+    COALESCE(a.cod_reg_istat, 'N/A'),
+    COALESCE(a.provincia, 'N/A'),
+    r.tipo_personale,
+    r.qualifica,
+    r.genere

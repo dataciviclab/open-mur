@@ -6,6 +6,7 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, afam, personale, docenti, ata, accademie, conservatori]
   category: istruzione
+  description: "Personale docente e ATA degli istituti AFAM per istituto, qualifica e genere (a.a. 2017/18-2025/26)."
   years: [2025]
   time_coverage:
     mode: full_series
@@ -46,7 +47,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno_accademico, cod_istituto, nome_istituto, tipo_personale, qualifica, genere, numero, regione]
+  required_columns: [anno_accademico, cod_istituto, nome_istituto, tipo_istituto, area_istituto, comune_sede, regione, cod_reg_istat, provincia, tipo_personale, qualifica, genere, numero]
   read:
     source: auto
     mode: all
@@ -54,7 +55,8 @@ clean:
     encoding: "utf-8"
     header: true
   validate:
-    not_null: [anno_accademico, cod_istituto, tipo_personale]
+    primary_key: [anno_accademico, cod_istituto, tipo_personale, qualifica, genere]
+    not_null: [anno_accademico, cod_istituto, tipo_personale, qualifica, genere]
     min_rows: 15000
 
 mart:

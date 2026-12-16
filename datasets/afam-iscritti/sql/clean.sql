@@ -42,6 +42,9 @@ anagrafica AS (
     FROM read_parquet('{support.mur_afam_istituti.mart}')
     GROUP BY cod_istituto
 )
+-- La fonte contiene righe duplicate sulla stessa combinazione di dimensioni
+-- (1 coppia identica e 1 coppia con valori 2/3 nel 2011): il clean aggrega al
+-- grano esposto sommando gli iscritti, come fa il mart.
 SELECT
     r.anno_accademico,
     r.cod_istituto,
@@ -58,6 +61,22 @@ SELECT
     r.classe,
     r.corso,
     r.genere,
-    r.iscritti
+    CAST(SUM(r.iscritti) AS INTEGER) AS iscritti
 FROM iscritti_raw r
 LEFT JOIN anagrafica a ON r.cod_istituto = a.cod_istituto
+GROUP BY
+    r.anno_accademico,
+    r.cod_istituto,
+    r.nome_istituto,
+    r.tipo_istituto,
+    r.area_istituto,
+    r.comune_sede,
+    COALESCE(a.regione, r.regione, 'N/A'),
+    COALESCE(a.cod_reg_istat, 'N/A'),
+    COALESCE(a.provincia, 'N/A'),
+    r.area_corso,
+    r.tipo_corso,
+    r.scuola,
+    r.classe,
+    r.corso,
+    r.genere

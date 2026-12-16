@@ -6,11 +6,12 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, personale, docenti, ricercatori, universita]
   category: istruzione
+  description: "Personale accademico per qualifica e genere (1997-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
     start_year: 1997
-    end_year: 2024
+    end_year: 2025
 
 raw:
   output_policy: overwrite
@@ -36,7 +37,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    primary_key: [anno, genere, codice_qualifica, desc_qualifica]
+    not_null: [anno, genere, codice_qualifica, desc_qualifica]
     min_rows: 100
 
 mart:

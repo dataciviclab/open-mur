@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-mur",
   "source_repo": "dataciviclab/open-mur",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-16",
   "gcs": {
     "clean": "year",
     "prefix": "open_mur/"
@@ -11,6 +11,7 @@
     {
       "slug": "mur_afam_diplomati",
       "name": "Mur Afam Diplomati",
+      "description": "Diplomati AFAM per istituto, area e corso, tipo di corso e genere (anno solare, 2010-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -124,6 +125,7 @@
     {
       "slug": "mur_afam_iscritti",
       "name": "Mur Afam Iscritti",
+      "description": "Iscritti AFAM per istituto, area e corso, tipo di corso e genere (anno accademico di inizio, 2010/11-2025/26).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -138,7 +140,7 @@
         "end": 2025
       },
       "partitions": {
-        "2025": 122583
+        "2025": 122581
       },
       "columns": [
         {
@@ -228,7 +230,7 @@
         "mur_afam_iscritti__mart_afam_iscritti_area"
       ],
       "last_run": {
-        "at": "2026-12-02T01:16:21.357275+00:00",
+        "at": "2026-12-16T15:47:39.772230+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -376,6 +378,7 @@
     {
       "slug": "mur_afam_personale",
       "name": "Mur Afam Personale",
+      "description": "Personale docente e ATA degli istituti AFAM per istituto, qualifica e genere (a.a. 2017/18-2025/26).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -392,7 +395,7 @@
         "end": 2025
       },
       "partitions": {
-        "2025": 18755
+        "2025": 15095
       },
       "columns": [
         {
@@ -467,7 +470,7 @@
         "mur_afam_personale__mart_afam_personale"
       ],
       "last_run": {
-        "at": "2026-12-02T01:19:30.720633+00:00",
+        "at": "2026-12-16T15:48:00.357016+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -570,6 +573,7 @@
     {
       "slug": "mur_contribuzione_universitaria",
       "name": "Mur Contribuzione Universitaria",
+      "description": "Gettito della contribuzione studentesca per ateneo, tipologia di gettito e anno (partizioni 2017-2024, anni solari 2016-2023).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -719,6 +723,7 @@
     {
       "slug": "mur_esoneri",
       "name": "Mur Esoneri",
+      "description": "Studenti esonerati totali e parziali per ateneo, causa e anno accademico (a.a. 2015/16-2024/25).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -826,6 +831,7 @@
     {
       "slug": "mur_formazione_post_laurea",
       "name": "Mur Formazione Post Laurea",
+      "description": "Iscritti ai corsi post-laurea (dottorati e master di I livello) per ateneo, livello, tipo di corso e sesso (a.a. 2015/16-2024/25).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -838,7 +844,7 @@
       ],
       "category": "istruzione",
       "period": {
-        "start": 2001,
+        "start": 2015,
         "end": 2024
       },
       "partitions": {
@@ -904,6 +910,7 @@
     {
       "slug": "mur_immatricolati",
       "name": "Mur Immatricolati",
+      "description": "Immatricolati per classe di laurea, classe e sesso (1998-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -958,6 +965,7 @@
     {
       "slug": "mur_interventi",
       "name": "Mur Interventi",
+      "description": "Numero di interventi in favore degli studenti (borse e sostegni) per ateneo e tipo di intervento (a.a. 2015/16-2024/25).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1065,6 +1073,7 @@
     {
       "slug": "mur_iscritti",
       "name": "Mur Iscritti",
+      "description": "Iscritti per ateneo e sesso (2000-2025; il 2009 e' un gap della fonte MUR).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1136,6 +1145,7 @@
     {
       "slug": "mur_laureati",
       "name": "Mur Laureati",
+      "description": "Laureati per ateneo e sesso (2001-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1208,6 +1218,7 @@
     {
       "slug": "mur_laureati_voto",
       "name": "Mur Laureati Voto",
+      "description": "Laureati per ateneo, classe di voto e genere (2022-2024).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1218,7 +1229,7 @@
       ],
       "category": "istruzione",
       "period": {
-        "start": 2014,
+        "start": 2022,
         "end": 2024
       },
       "partitions": {
@@ -1303,7 +1314,7 @@
         "end": 2025
       },
       "partitions": {
-        "2025": 5228
+        "2025": 5204
       },
       "columns": [
         {
@@ -1358,7 +1369,7 @@
         "mur_offerta_formativa__mart_offerta_per_area"
       ],
       "last_run": {
-        "at": "2026-12-02T01:12:11.543441+00:00",
+        "at": "2026-12-16T15:44:31.164222+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1366,6 +1377,7 @@
     {
       "slug": "mur_personale",
       "name": "Mur Personale",
+      "description": "Personale accademico per qualifica e genere (1997-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1378,7 +1390,7 @@
       "category": "istruzione",
       "period": {
         "start": 1997,
-        "end": 2024
+        "end": 2025
       },
       "partitions": {
         "2025": 314
@@ -1423,6 +1435,7 @@
     {
       "slug": "mur_personale_ateneo",
       "name": "Mur Personale Ateneo",
+      "description": "Personale accademico per ateneo, livello di carriera (grade), genere e classe di eta' (2014-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1435,8 +1448,8 @@
       ],
       "category": "istruzione",
       "period": {
-        "start": 2012,
-        "end": 2024
+        "start": 2014,
+        "end": 2025
       },
       "partitions": {
         "2025": 27030

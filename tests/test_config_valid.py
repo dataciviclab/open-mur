@@ -87,3 +87,32 @@ def test_sql_files_exist(config_path: Path):
         if "sql" in table:
             sql_path = base_dir / table["sql"]
             assert sql_path.exists(), f"{config_path}: {table['sql']} non trovato"
+
+
+@pytest.mark.policy
+@pytest.mark.parametrize("config_path", [c[1] for c in CONFIGS], ids=[c[0] for c in CONFIGS])
+def test_dataset_has_standard_metadata(config_path: Path):
+    """Ogni dataset ha descrizione, notes.md e chiave naturale nel clean."""
+    data = yaml.safe_load(config_path.read_text())
+    ds = data.get("dataset", {})
+    assert ds.get("description"), f"{config_path}: manca dataset.description"
+    assert (config_path.parent / "notes.md").is_file(), f"{config_path}: manca notes.md"
+    rules = ((data.get("clean") or {}).get("validate") or {}).get("primary_key")
+    assert rules, f"{config_path}: manca clean.validate.primary_key"
+
+
+@pytest.mark.policy
+@pytest.mark.parametrize("config_path", [c[1] for c in CONFIGS], ids=[c[0] for c in CONFIGS])
+def test_mart_table_rules_complete(config_path: Path):
+    """Ogni tabella mart pubblica ha required_columns e primary_key."""
+    data = yaml.safe_load(config_path.read_text())
+    mart = data.get("mart") or {}
+    tables = [t for t in (mart.get("tables") or []) if not t.get("internal")]
+    if not tables:
+        pytest.skip("nessuna tabella mart pubblica")
+    rules = ((mart.get("validate") or {}).get("table_rules") or {})
+    for table in tables:
+        name = table.get("name")
+        rule = rules.get(name) or {}
+        assert rule.get("required_columns"), f"{config_path}: {name} senza required_columns"
+        assert rule.get("primary_key"), f"{config_path}: {name} senza primary_key"

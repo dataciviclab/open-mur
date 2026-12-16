@@ -32,7 +32,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno, ateneo, classe]
+    primary_key: [anno, ateneo_cod, classe, corso, sede_comune, sede_provincia, lingua]
+    not_null: [anno, ateneo, classe, ateneo_cod, corso, sede_comune, sede_provincia]
     min_rows: 1000
 
 mart:
@@ -45,10 +46,12 @@ mart:
   validate:
     table_rules:
       mart_offerta_per_ateneo:
+        required_columns: [anno, ateneo_cod, ateneo, classe, nome_classe, n_corsi, lingua]
         primary_key: [anno, ateneo_cod, classe, lingua]
         not_null: [anno, ateneo_cod, classe]
         min_rows: 1000
       mart_offerta_per_area:
+        required_columns: [anno, n_atenei, n_classi, n_corsi, n_corsi_distinti, corsi_in_inglese, pct_inglese]
         primary_key: [anno]
         not_null: [anno]
         min_rows: 1
