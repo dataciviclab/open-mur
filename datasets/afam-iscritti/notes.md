@@ -25,7 +25,10 @@ al grano sopra, lasciando invariato il totale (1.151.286 iscritti).
 - `nome_istituto` null in 12.922 righe; `classe` null in 599.
 - `iscritti` va da 1 a 794.
 - `cod_istituto` non univoco in anagrafica (6 codici multi-sede): il join usa
-  una riga per codice; i codici senza anagrafica sono `59050`, `59070`, `59090`, `72391`.
+  la coppia `(cod_istituto, comune_sede)`; `comune_sede` distingue le sedi
+  decentrate (es. 14597 ROMA vs MILANO, 48751 ROMA vs MILANO). I codici senza
+  anagrafica sono `59050`, `59070`, `59090`, `72391` (per 7232 ROMA la regione
+  viene dalla fonte, provincia e codice regione restano `N/A`).
 
 ## Cautele
 

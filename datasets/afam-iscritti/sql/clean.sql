@@ -30,17 +30,19 @@ WITH iscritti_raw AS (
     FROM raw_input r
     WHERE cast_int(r."ISCRITTI") IS NOT NULL
 ),
--- cod_istituto non è univoco nella fonte (6 codici con più sedi): una riga per
--- codice evita il fan-out nel join. La provincia scelta è la min alfabetica,
--- che nei dati attuali coincide con la sede principale.
+-- cod_istituto non è univoco nella fonte (6 codici con più sedi): il join
+-- usa la coppia (cod_istituto, comune_sede) per evitare fan-out e geografie
+-- incoerenti. L'anagrafica ha 3 coppie con 2 righe (stessi valori geo):
+-- si aggrega con MIN sulla coppia.
 anagrafica AS (
     SELECT
         cod_istituto,
+        comune_sede,
         MIN(cod_reg_istat) AS cod_reg_istat,
         MIN(regione) AS regione,
         MIN(provincia) AS provincia
     FROM read_parquet('{support.mur_afam_istituti.mart}')
-    GROUP BY cod_istituto
+    GROUP BY cod_istituto, comune_sede
 )
 -- La fonte contiene righe duplicate sulla stessa combinazione di dimensioni
 -- (1 coppia identica e 1 coppia con valori 2/3 nel 2011): il clean aggrega al
@@ -63,7 +65,9 @@ SELECT
     r.genere,
     CAST(SUM(r.iscritti) AS INTEGER) AS iscritti
 FROM iscritti_raw r
-LEFT JOIN anagrafica a ON r.cod_istituto = a.cod_istituto
+LEFT JOIN anagrafica a
+    ON r.cod_istituto = a.cod_istituto
+   AND r.comune_sede = a.comune_sede
 GROUP BY
     r.anno_accademico,
     r.cod_istituto,

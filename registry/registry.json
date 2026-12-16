@@ -117,7 +117,7 @@
         "mur_afam_diplomati__mart_afam_diplomati_area"
       ],
       "last_run": {
-        "at": "2026-12-16T15:50:43.257784+00:00",
+        "at": "2026-12-16T16:27:07.900474+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -230,7 +230,7 @@
         "mur_afam_iscritti__mart_afam_iscritti_area"
       ],
       "last_run": {
-        "at": "2026-12-16T15:50:53.722369+00:00",
+        "at": "2026-12-16T16:27:21.309206+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -378,7 +378,7 @@
     {
       "slug": "mur_afam_personale",
       "name": "Mur Afam Personale",
-      "description": "Personale docente e ATA degli istituti AFAM per istituto, qualifica e genere (a.a. 2017/18-2025/26).",
+      "description": "Personale docente e ATA degli istituti AFAM per istituto, qualifica, tipo di contratto e genere (a.a. 2017/18-2025/26).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -395,7 +395,7 @@
         "end": 2025
       },
       "partitions": {
-        "2025": 15095
+        "2025": 17781
       },
       "columns": [
         {
@@ -456,6 +456,11 @@
           "role": "dimension"
         },
         {
+          "name": "tipologia_personale",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "genere",
           "type": "VARCHAR",
           "role": "dimension"
@@ -470,7 +475,7 @@
         "mur_afam_personale__mart_afam_personale"
       ],
       "last_run": {
-        "at": "2026-12-16T15:51:16.070549+00:00",
+        "at": "2026-12-16T16:27:40.786385+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -583,8 +588,8 @@
       ],
       "category": "istruzione",
       "period": {
-        "start": 2017,
-        "end": 2024
+        "start": 2016,
+        "end": 2023
       },
       "partitions": {
         "2017": 1067,
@@ -1521,7 +1526,7 @@
     {
       "slug": "mur_tasso_abbandono",
       "name": "Mur Tasso Abbandono",
-      "description": "Tasso di abbandono entro il 1° anno di università, serie storica 2011-2025.",
+      "description": "Tasso di abbandono entro il 1° anno di università, serie storica a.a. 2011/12-2024/25 (anno accademico di inizio 2011-2024).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1533,7 +1538,7 @@
       "category": "support",
       "period": {
         "start": 2011,
-        "end": 2025
+        "end": 2024
       },
       "partitions": {
         "2025": 14

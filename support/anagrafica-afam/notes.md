@@ -15,9 +15,10 @@
 
 Una riga per istituto/sede: `[cod_istituto, id_istituto, comune_sede]`
 (0 duplicati, 0 null).
-`cod_istituto` **non** è univoco: 6 codici hanno più sedi; per questo i join dei
-dataset AFAM usano una riga per `cod_istituto` (aggregazione `MIN` su
-provincia/regione) per evitare fan-out.
+`cod_istituto` **non** è univoco: 6 codici hanno più sedi. I dataset AFAM fanno
+join sulla coppia `(cod_istituto, comune_sede)`, aggregando l'anagrafica sulla
+coppia con `MIN` (3 coppie hanno 2 righe con id diverso ma stessa geografia); non usare
+il solo `cod_istituto` nel join (fan-out).
 
 ## Qualità
 

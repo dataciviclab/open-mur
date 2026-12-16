@@ -24,7 +24,11 @@ Chiave naturale: `[anno, cod_istituto, comune_sede, area_corso, tipo_corso, scuo
 - `nome_istituto` null in 9.849 righe e `classe` null in 23.158 (buchi della fonte).
 - `diplomati` va da 1 a 215.
 - `cod_istituto` non è univoco nell'anagrafica AFAM (6 codici con più sedi): il
-  join usa una riga per codice e `regione`/`provincia` arrivano dall'anagrafica.
+  join usa la coppia `(cod_istituto, comune_sede)`; `regione`, `cod_reg_istat` e
+  `provincia` arrivano dall'anagrafica (per i codici assenti resta la regione
+  della fonte e provincia/codice regione sono `N/A`).
+- `comune_sede` distingue le sedi decentrate dello stesso codice (es. 14597
+  ROMA vs MILANO, 48751 ROMA vs MILANO).
 - I codici senza anagrafica sono il set noto `59050`, `59070`, `59090`, `72391`.
 
 ## Cautele

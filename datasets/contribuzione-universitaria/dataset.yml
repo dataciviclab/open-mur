@@ -8,6 +8,10 @@ dataset:
   category: istruzione
   description: "Gettito della contribuzione studentesca per ateneo, tipologia di gettito e anno (partizioni 2017-2024, anni solari 2016-2023)."
   years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  time_coverage:
+    mode: full_series
+    start_year: 2016
+    end_year: 2023
 
 raw:
   sources:
