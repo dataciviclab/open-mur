@@ -117,7 +117,7 @@
         "mur_afam_diplomati__mart_afam_diplomati_area"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:22.462589+00:00",
+        "at": "2026-12-16T15:50:43.257784+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -230,7 +230,7 @@
         "mur_afam_iscritti__mart_afam_iscritti_area"
       ],
       "last_run": {
-        "at": "2026-12-16T15:47:39.772230+00:00",
+        "at": "2026-12-16T15:50:53.722369+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -370,7 +370,7 @@
         "mur_afam_istituti__mart_afam_istituti"
       ],
       "last_run": {
-        "at": "2026-12-02T01:10:00.244641+00:00",
+        "at": "2026-12-16T15:50:31.158400+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -470,7 +470,7 @@
         "mur_afam_personale__mart_afam_personale"
       ],
       "last_run": {
-        "at": "2026-12-16T15:48:00.357016+00:00",
+        "at": "2026-12-16T15:51:16.070549+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -565,7 +565,7 @@
         "mur_anagrafica_atenei__mart_anagrafica_atenei"
       ],
       "last_run": {
-        "at": "2026-12-02T01:11:06.523798+00:00",
+        "at": "2026-12-16T15:50:35.674401+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -633,7 +633,7 @@
         "mur_contribuzione_universitaria__mart_contribuzione_trend"
       ],
       "last_run": {
-        "at": "2026-12-02T01:25:03.406741+00:00",
+        "at": "2026-12-16T15:51:34.488880+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -715,7 +715,7 @@
         "mur_crosswalk_stem__mart_crosswalk_stem"
       ],
       "last_run": {
-        "at": "2026-12-02T01:26:08.922110+00:00",
+        "at": "2026-12-16T15:51:38.519794+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -823,7 +823,7 @@
         "mur_esoneri__mart_esoneri_per_causa"
       ],
       "last_run": {
-        "at": "2026-12-02T01:37:15.379027+00:00",
+        "at": "2026-12-16T15:52:22.194059+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -902,7 +902,7 @@
         "mur_formazione_post_laurea__mart_post_laurea_area"
       ],
       "last_run": {
-        "at": "2026-12-02T01:38:54.982983+00:00",
+        "at": "2026-12-16T15:52:27.687786+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -957,7 +957,7 @@
         "mur_immatricolati__mart_immatricolati_area"
       ],
       "last_run": {
-        "at": "2026-12-02T01:40:31.906978+00:00",
+        "at": "2026-12-16T15:52:31.737566+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1065,7 +1065,7 @@
         "mur_interventi__mart_interventi_per_tipo"
       ],
       "last_run": {
-        "at": "2026-12-02T01:46:51.719398+00:00",
+        "at": "2026-12-16T15:53:09.662652+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1137,7 +1137,7 @@
         "mur_iscritti__mart_iscritti_concentrazione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:47:59.606649+00:00",
+        "at": "2026-12-16T15:53:16.261400+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1210,7 +1210,7 @@
         "mur_laureati__mart_laureati_efficienza"
       ],
       "last_run": {
-        "at": "2026-12-02T01:50:10.245932+00:00",
+        "at": "2026-12-16T15:53:22.535167+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1218,7 +1218,7 @@
     {
       "slug": "mur_laureati_voto",
       "name": "Mur Laureati Voto",
-      "description": "Laureati per ateneo, classe di voto e genere (2022-2024).",
+      "description": "Laureati per ateneo, classe di voto e genere (2023-2025).",
       "source_id": "mur_ustat",
       "tags": [
         "istruzione",
@@ -1229,8 +1229,8 @@
       ],
       "category": "istruzione",
       "period": {
-        "start": 2022,
-        "end": 2024
+        "start": 2023,
+        "end": 2025
       },
       "partitions": {
         "2025": 2840
@@ -1289,7 +1289,7 @@
         "mur_laureati_voto__mart_voto_per_ateneo"
       ],
       "last_run": {
-        "at": "2026-12-02T01:49:04.487158+00:00",
+        "at": "2026-12-16T15:53:19.306517+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1369,7 +1369,7 @@
         "mur_offerta_formativa__mart_offerta_per_area"
       ],
       "last_run": {
-        "at": "2026-12-16T15:44:31.164222+00:00",
+        "at": "2026-12-16T15:50:38.031309+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1427,7 +1427,7 @@
         "mur_personale__mart_personale_distribuzione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:52:22.441343+00:00",
+        "at": "2026-12-16T15:53:29.667521+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1513,7 +1513,7 @@
         "mur_personale_ateneo__mart_personale_per_grade"
       ],
       "last_run": {
-        "at": "2026-12-02T01:51:15.916545+00:00",
+        "at": "2026-12-16T15:53:25.761645+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1574,7 +1574,7 @@
         "mur_tasso_abbandono__mart_tasso_abbandono"
       ],
       "last_run": {
-        "at": "2026-12-02T01:13:17.545802+00:00",
+        "at": "2026-12-16T15:50:41.087968+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }

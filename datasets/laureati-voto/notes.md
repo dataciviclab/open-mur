@@ -6,8 +6,8 @@
 
 ## Struttura
 
-- Clean: 2.841 righe, 9 colonne, anni 2022-2024 (un'unica partizione 2025).
-- Mart: `mart_laureati_per_voto` (36 righe), `mart_voto_per_ateneo` (1.438 righe).
+- Clean: 2.840 righe, 9 colonne, anni 2023-2025 (un'unica partizione 2025).
+- Mart: `mart_laureati_per_voto` (36 righe), `mart_voto_per_ateneo` (1.434 righe).
 
 ## Grano e chiave
 
@@ -16,7 +16,7 @@ Chiave: `[anno, cod_ateneo, classe_voto, genere]` (0 duplicati, 0 null).
 
 ## Qualità
 
-- Nessun valore null; `laureati` va da 1 a 4.799.
+- Nessun valore null; `laureati` va da 1 a 6.075.
 - Nel clean sono escluse le righe con `AteneoCOD = 'TTTTT'` (totale aggregato
   della fonte) e i valori di laureati non numerici o negativi.
 - `macro_area` arriva dall'anagrafica atenei; `regione` e `area_geo` dalla fonte.
