@@ -6,10 +6,11 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, dottorati, master, specializzazione, post-laurea, universita]
   category: istruzione
+  description: "Iscritti ai corsi post-laurea (dottorati e master di I livello) per ateneo, livello, tipo di corso e sesso (a.a. 2015/16-2024/25)."
   years: [2025]
   time_coverage:
     mode: full_series
-    start_year: 2001
+    start_year: 2015
     end_year: 2024
 
 support:
@@ -46,7 +47,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno_accademico, ateneo_cod, ateneo_nome, livello, sesso, iscritti, macro_area, regione]
+  required_columns: [anno_accademico, ateneo_cod, ateneo_nome, livello, tipo_corso, sesso, iscritti, macro_area, regione]
   read:
     source: auto
     mode: all
@@ -54,7 +55,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno_accademico]
+    primary_key: [anno_accademico, ateneo_cod, livello, tipo_corso, sesso]
+    not_null: [anno_accademico, ateneo_cod, livello, tipo_corso, sesso]
     min_rows: 500
 
 mart:
@@ -65,7 +67,7 @@ mart:
   validate:
     table_rules:
       mart_post_laurea_area:
-        required_columns: [anno_accademico, macro_area, livello, totale, share_livello, share_area]
+        required_columns: [anno_accademico, macro_area, livello, totale, donne, uomini, pct_donne, share_livello, share_area]
         primary_key: [anno_accademico, macro_area, livello]
         not_null: [anno_accademico, macro_area, livello, totale]
         min_rows: 20

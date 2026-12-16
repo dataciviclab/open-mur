@@ -6,6 +6,7 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, afam, iscritti, accademie, conservatori]
   category: istruzione
+  description: "Iscritti AFAM per istituto, area e corso, tipo di corso e genere (anno accademico di inizio, 2010/11-2025/26)."
   years: [2025]
   time_coverage:
     mode: full_series
@@ -51,7 +52,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno_accademico, cod_istituto, nome_istituto, area_istituto, area_corso, tipo_corso, classe, corso, genere, iscritti, regione]
+  required_columns: [anno_accademico, cod_istituto, nome_istituto, tipo_istituto, area_istituto, comune_sede, regione, cod_reg_istat, provincia, area_corso, tipo_corso, scuola, classe, corso, genere, iscritti]
   read:
     source: auto
     mode: all
@@ -59,7 +60,8 @@ clean:
     encoding: "utf-8"
     header: true
   validate:
-    not_null: [anno_accademico, cod_istituto]
+    primary_key: [anno_accademico, cod_istituto, comune_sede, area_corso, tipo_corso, scuola, corso, genere]
+    not_null: [anno_accademico, cod_istituto, comune_sede, area_corso, tipo_corso, scuola, corso, genere]
     min_rows: 100000
 
 mart:

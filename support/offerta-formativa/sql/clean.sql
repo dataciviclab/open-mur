@@ -1,4 +1,5 @@
-SELECT
+-- DISTINCT: la fonte contiene 24 righe duplicate esatte sulla stessa chiave.
+SELECT DISTINCT
     CAST(SPLIT_PART("AnnoA", '/', 1) AS INTEGER) AS anno,
     CAST("AteneoCOD" AS VARCHAR) AS ateneo_cod,
     CAST("AteneoNOME" AS VARCHAR) AS ateneo,

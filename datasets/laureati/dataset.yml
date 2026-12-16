@@ -6,6 +6,7 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, laureati, universita]
   category: istruzione
+  description: "Laureati per ateneo e sesso (2001-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
@@ -41,7 +42,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    primary_key: [anno, ateneo_cod, sesso]
+    not_null: [anno, ateneo_cod, sesso]
     min_rows: 1000
 
 mart:
@@ -52,7 +54,7 @@ mart:
   validate:
     table_rules:
       mart_laureati_efficienza:
-        required_columns: [anno, ateneo_cod, ateneo_nome, macro_area, totale, share_nazionale, ranking]
+        required_columns: [anno, ateneo_cod, ateneo_nome, macro_area, regione, totale, donne, uomini, pct_donne, share_nazionale, ranking]
         primary_key: [anno, ateneo_cod]
         not_null: [anno, ateneo_cod, totale]
         min_rows: 500

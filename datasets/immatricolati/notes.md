@@ -19,3 +19,12 @@ Risorse selezionate:
 - Aggiungere risorse per: anno di nascita, residenza, tipo diploma, voto
 - Aggiungere risorse internazionali (paese, ateneo, classe)
 - Arricchire atenei con regione/provincia (da COD ateneo → lookup MUR)
+
+## Grano, chiave e qualità
+
+- Clean: 3.233 righe, 5 colonne, anni 1998-2025.
+- Chiave: `[anno, classe_cod, classe_nome, sesso]` (0 duplicati, 0 null).
+  `classe_nome` è necessaria perché lo stesso codice (es. `L-39`, `LMG/01`)
+  compare con due denominazioni in alcuni anni.
+- `immatricolati` va da 1 a 154.942; nessun valore null.
+- Mart `mart_immatricolati_area`: 1.638 righe, chiave `[anno, classe_cod]`.

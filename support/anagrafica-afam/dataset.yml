@@ -24,7 +24,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [cod_istituto, nome_istituto, tipo_istituto, area_istituto, comune_sede, cod_reg_istat, regione, cod_prov_istat, provincia]
+  required_columns: [cod_istituto, id_istituto, nome_istituto, tipo_istituto, tipo_sigla, cod_tipo_istituto, area_istituto, status, comune_sede, cap, indirizzo, cod_ripgeo, ripartizione, cod_reg_istat, regione, cod_prov_istat, provincia, web, stato_attivita, data_chiusura, annotazioni]
   read:
     source: auto
     mode: latest
@@ -32,7 +32,8 @@ clean:
     encoding: "utf-8"
     header: true
   validate:
-    not_null: [cod_istituto]
+    primary_key: [cod_istituto, id_istituto, comune_sede]
+    not_null: [cod_istituto, id_istituto, comune_sede]
     min_rows: 150
 
 mart:
@@ -43,7 +44,7 @@ mart:
   validate:
     table_rules:
       mart_afam_istituti:
-        required_columns: [cod_istituto, nome_istituto, tipo_istituto, area_istituto, comune_sede, cod_reg_istat, regione, cod_prov_istat, provincia]
+        required_columns: [cod_istituto, id_istituto, nome_istituto, tipo_istituto, tipo_sigla, cod_tipo_istituto, area_istituto, status, comune_sede, cap, indirizzo, cod_ripgeo, ripartizione, cod_reg_istat, regione, cod_prov_istat, provincia, web, stato_attivita, data_chiusura, annotazioni]
         primary_key: [cod_istituto, id_istituto, comune_sede]
         not_null: [cod_istituto, nome_istituto]
         min_rows: 150

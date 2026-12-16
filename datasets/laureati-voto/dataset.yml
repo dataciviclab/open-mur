@@ -6,11 +6,12 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, laureati, voto, qualita]
   category: istruzione
+  description: "Laureati per ateneo, classe di voto e genere (2023-2025)."
   years: [2025]
   time_coverage:
     mode: full_series
-    start_year: 2014
-    end_year: 2024
+    start_year: 2023
+    end_year: 2025
 
 support:
   - name: "mur_anagrafica_atenei"
@@ -41,7 +42,8 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    primary_key: [anno, cod_ateneo, classe_voto, genere]
+    not_null: [anno, cod_ateneo, classe_voto, genere]
     min_rows: 1000
 
 mart:
@@ -54,10 +56,12 @@ mart:
   validate:
     table_rules:
       mart_laureati_per_voto:
+        required_columns: [anno, classe_voto, genere, totale, pct_anno, pct_genere]
         primary_key: [anno, classe_voto, genere]
         not_null: [anno, classe_voto, genere, totale]
         min_rows: 30
       mart_voto_per_ateneo:
+        required_columns: [anno, cod_ateneo, nome_ateneo, macro_area, classe_voto, totale, donne, uomini, voto_ponderato_sum, voto_ponderato_den]
         primary_key: [anno, cod_ateneo, classe_voto]
         not_null: [anno, cod_ateneo, classe_voto, totale]
         min_rows: 100

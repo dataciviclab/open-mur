@@ -34,3 +34,16 @@ jobs:
     with:
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
+
+  # Test del repo: gira sempre (non dipende da detect). In CI senza out/ i test
+  # contratto sui parquet skippano; i test policy su config/note/chiavi e i
+  # test di codice girano comunque.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          install-extras: "dev"
+      - name: pytest
+        run: python -m pytest tests/ -q

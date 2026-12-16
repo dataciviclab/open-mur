@@ -32,6 +32,7 @@ clean:
     encoding: utf-8
     header: true
   validate:
+    primary_key: [classe]
     not_null: [classe, area_stem]
     min_rows: 200
 
@@ -43,6 +44,7 @@ mart:
   validate:
     table_rules:
       mart_crosswalk_stem:
+        required_columns: [classe, tipo_corso, desc_classe, isced_1dgt, desc_isced_1dgt, isced_2dgt, desc_isced_2dgt, isced_3dgt, desc_isced_3dgt, area_stem]
         primary_key: [classe]
         not_null: [classe, area_stem]
         min_rows: 200

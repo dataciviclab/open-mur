@@ -32,6 +32,7 @@ clean:
     encoding: utf-8
     header: true
   validate:
+    primary_key: [cod_ateneo]
     not_null: [cod_ateneo, nome_esteso]
     min_rows: 50
 

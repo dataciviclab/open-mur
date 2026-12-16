@@ -6,12 +6,12 @@ dataset:
   source_id: "mur_ustat"
   tags: [istruzione, mur, abbandono, efficienza, support]
   category: support
-  description: "Tasso di abbandono entro il 1° anno di università, serie storica 2011-2025."
+  description: "Tasso di abbandono entro il 1° anno di università, serie storica a.a. 2011/12-2024/25 (anno accademico di inizio 2011-2024)."
   years: [2025]
   time_coverage:
     mode: full_series
     start_year: 2011
-    end_year: 2025
+    end_year: 2024
 
 raw:
   sources:
@@ -28,7 +28,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno_accademico, tasso_m, tasso_f, tasso_totale]
+  required_columns: [anno_accademico, anno_accademico_full, tasso_m, tasso_f, tasso_totale, note]
   read:
     source: auto
     mode: latest
@@ -36,6 +36,7 @@ clean:
     encoding: utf-8
     header: true
   validate:
+    primary_key: [anno_accademico]
     not_null: [anno_accademico]
     min_rows: 10
 
@@ -47,7 +48,7 @@ mart:
   validate:
     table_rules:
       mart_tasso_abbandono:
-        required_columns: [anno_accademico, tasso_m, tasso_f, tasso_totale, gap_genere]
+        required_columns: [anno_accademico, anno_accademico_full, tasso_m, tasso_f, tasso_totale, gap_genere, note]
         primary_key: [anno_accademico]
         not_null: [anno_accademico, tasso_totale]
         min_rows: 10

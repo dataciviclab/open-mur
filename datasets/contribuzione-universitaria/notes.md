@@ -47,3 +47,11 @@
 - DSU regionale è su CKAN separato — fuori perimetro v0
 - Granularità solo ateneo, non per singolo corso di laurea
 - Shift temporale: il file CKAN {year} contiene ANNO_SOLARE = year-1; il mart riporta ANNO_SOLARE (non l'anno CKAN)
+
+## Grano, chiave e qualità
+
+- Clean: 8.624 righe, 6 colonne, 8 partizioni (2017-2024); anni solari 2016-2023.
+- Chiave: `[anno, cod_ateneo, codice_gettito]` (0 duplicati, 0 null).
+- `euro_contributo` va da -161.351,04 a 250.335.458,00; 3 righe negative (rettifiche di fonte).
+- Mart `mart_contribuzione_trend`: 88 righe, chiave `[anno, descrizione_gettito]`,
+  colonne `anno`, `descrizione_gettito`, `totale_euro`, `milioni`, `var_pct`.
