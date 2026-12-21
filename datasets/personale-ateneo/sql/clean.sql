@@ -1,6 +1,6 @@
 WITH personale_raw AS (
     SELECT
-        CAST("ANNO" AS INTEGER) AS anno,
+        cast_int("ANNO") AS anno,
         CAST("CODICE_ATENEO" AS VARCHAR) AS cod_ateneo,
         CAST("NOME_ATENEO" AS VARCHAR) AS nome_ateneo,
         CAST("REGIONE" AS VARCHAR) AS regione,
@@ -8,11 +8,11 @@ WITH personale_raw AS (
         CAST("GRADE" AS VARCHAR) AS grade,
         CAST("GENERE" AS VARCHAR) AS genere,
         CAST("CLASSE_ETA'" AS VARCHAR) AS classe_eta,
-        TRY_CAST("N_AcStaff" AS INTEGER) AS numero
+        cast_int("N_AcStaff") AS numero
     FROM raw_input
     WHERE
-        TRY_CAST("ANNO" AS INTEGER) IS NOT NULL
-        AND TRY_CAST("N_AcStaff" AS INTEGER) IS NOT NULL
+        cast_int("ANNO") IS NOT NULL
+        AND cast_int("N_AcStaff") IS NOT NULL
         AND "N_AcStaff" >= 0
         AND "CODICE_ATENEO" != 'TTTTT'
 ),

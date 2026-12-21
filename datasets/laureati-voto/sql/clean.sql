@@ -1,17 +1,17 @@
 WITH laureati_voto_raw AS (
     SELECT
-        CAST("ANNO" AS INTEGER) AS anno,
+        cast_int("ANNO") AS anno,
         CAST("AteneoCOD" AS VARCHAR) AS cod_ateneo,
         CAST("AteneoNOME" AS VARCHAR) AS nome_ateneo,
         CAST("AteneoREGIONE" AS VARCHAR) AS regione,
         CAST("AteneoAREAGEO" AS VARCHAR) AS area_geo,
         CAST("Classe_Voto_Laurea" AS VARCHAR) AS classe_voto,
         CAST("Genere" AS VARCHAR) AS genere,
-        TRY_CAST("LAU" AS INTEGER) AS laureati
+        cast_int("LAU") AS laureati
     FROM raw_input
     WHERE
-        TRY_CAST("ANNO" AS INTEGER) IS NOT NULL
-        AND TRY_CAST("LAU" AS INTEGER) IS NOT NULL
+        cast_int("ANNO") IS NOT NULL
+        AND cast_int("LAU") IS NOT NULL
         AND "LAU" >= 0
         AND "AteneoCOD" != 'TTTTT'
 ),
