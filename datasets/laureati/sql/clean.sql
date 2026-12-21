@@ -1,14 +1,14 @@
 WITH laureati_raw AS (
     SELECT
-        CAST("AnnoS" AS INTEGER) AS anno,
+        cast_int("AnnoS") AS anno,
         CAST("AteneoCOD" AS VARCHAR) AS ateneo_cod,
         CAST("AteneoNOME" AS VARCHAR) AS ateneo_nome,
         CAST("SESSO" AS VARCHAR) AS sesso,
-        TRY_CAST("Lau" AS INTEGER) AS laureati
+        cast_int("Lau") AS laureati
     FROM raw_input
     WHERE
-        TRY_CAST("AnnoS" AS INTEGER) IS NOT NULL
-        AND TRY_CAST("Lau" AS INTEGER) IS NOT NULL
+        cast_int("AnnoS") IS NOT NULL
+        AND cast_int("Lau") IS NOT NULL
         AND "Lau" >= 0
 ),
 anagrafica AS (

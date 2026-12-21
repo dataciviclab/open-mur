@@ -1,16 +1,16 @@
 WITH post_laurea_raw AS (
     SELECT
-        CAST(SPLIT_PART("AnnoA", '/', 1) AS INTEGER) AS anno_accademico,
+        cast_int(SPLIT_PART("AnnoA", '/', 1)) AS anno_accademico,
         CAST("AteneoCOD" AS VARCHAR) AS ateneo_cod,
         CAST("AteneoNOME" AS VARCHAR) AS ateneo_nome,
         CAST("CorsoTIPO" AS VARCHAR) AS tipo_corso,
         CAST("Sesso" AS VARCHAR) AS sesso,
-        TRY_CAST("Isc" AS INTEGER) AS iscritti,
+        cast_int("Isc") AS iscritti,
         CAST(livello AS VARCHAR) AS livello
     FROM raw_input
     WHERE
-        TRY_CAST(SPLIT_PART("AnnoA", '/', 1) AS INTEGER) IS NOT NULL
-        AND TRY_CAST("Isc" AS INTEGER) IS NOT NULL
+        cast_int(SPLIT_PART("AnnoA", '/', 1)) IS NOT NULL
+        AND cast_int("Isc") IS NOT NULL
         AND "Isc" >= 0
 ),
 anagrafica AS (

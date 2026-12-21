@@ -1,14 +1,14 @@
 WITH iscritti_raw AS (
     SELECT
-        CAST(SPLIT_PART("AnnoA", '/', 1) AS INTEGER) AS anno,
+        cast_int(SPLIT_PART("AnnoA", '/', 1)) AS anno,
         CAST("AteneoCOD" AS VARCHAR) AS ateneo_cod,
         CAST("AteneoNOME" AS VARCHAR) AS ateneo_nome,
         CAST("SESSO" AS VARCHAR) AS sesso,
-        TRY_CAST("Iscritti" AS INTEGER) AS iscritti
+        cast_int("Iscritti") AS iscritti
     FROM raw_input
     WHERE
-        TRY_CAST(SPLIT_PART("AnnoA", '/', 1) AS INTEGER) IS NOT NULL
-        AND TRY_CAST("Iscritti" AS INTEGER) IS NOT NULL
+        cast_int(SPLIT_PART("AnnoA", '/', 1)) IS NOT NULL
+        AND cast_int("Iscritti") IS NOT NULL
         AND "Iscritti" >= 0
 ),
 anagrafica AS (

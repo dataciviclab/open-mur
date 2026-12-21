@@ -139,4 +139,4 @@ SELECT
     CAST(r."NOME_REGIONE_MACRO" AS VARCHAR) AS macro_area
 FROM raw_input r
 LEFT JOIN province_istat p
-    ON UPPER(TRIM(CAST(r."PROVINCIA" AS VARCHAR))) = p.provincia
+    ON UPPER(normalize_string(r."PROVINCIA")) = p.provincia
