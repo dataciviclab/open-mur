@@ -13,8 +13,10 @@ cd open-mur
 pip install -e ".[dev]"
 
 # Verifica che tutto funzioni
-make check
-make run
+make check        # preflight aggregato
+make run-all      # seeds + batch dataset
+make run          # batch dataset
+make run-all YEARS=latest   # solo ultimo anno configurato (o lista)
 ```
 
 ## Struttura del progetto
