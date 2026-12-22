@@ -109,7 +109,11 @@ Scarica i file da `gs://dataciviclab-mart/open-mur/` e aprili con qualsiasi tool
 git clone https://github.com/dataciviclab/open-mur.git
 cd open-mur
 pip install -e ".[dev]"
-make check
+make check        # preflight aggregato (support + dataset)
+make run-all      # seeds + batch dataset
+make run-all YEARS=latest   # solo ultimo anno configurato
+make run-raw|run-clean|run-mart  # un layer (input in locale)
+make run/<slug>   # un solo dataset (es. run/interventi)
 make run
 ```
 
