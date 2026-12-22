@@ -16,7 +16,9 @@ pip install -e ".[dev]"
 make check        # preflight aggregato
 make run-all      # seeds + batch dataset
 make run          # batch dataset
-make run-all YEARS=latest   # solo ultimo anno configurato (o lista)
+make run-all YEARS=latest   # solo ultimo anno configurato per dataset
+# Una lista YEARS esplicita vale per tutto il batch (ogni anno deve esistere
+# in tutte le config); per anni diversi per dataset: make run/<slug> YEARS=...
 ```
 
 ## Struttura del progetto
